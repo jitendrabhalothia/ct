@@ -5,10 +5,9 @@ metadata:
   namespace: flux-system
 spec:
   interval: 1m
-  # 👉 point to the repo that contains *this* charts/ and gitops/ content
-  url: https://gitlab.com/<group>/<repo>.git
-  ref: { branch: main }
-  # if private, we'll add: secretRef: { name: gitlab-https-creds }  (see below)
+  url: https://github.com/jitendrabhalothia/ct.git
+  ref:
+    branch: main
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -17,8 +16,8 @@ metadata:
   namespace: flux-system
 spec:
   interval: 1m
-  path: ./gitops/flux
-  prune: true
   sourceRef:
     kind: GitRepository
     name: app-repo
+  path: ./gitops/flux
+  prune: true
