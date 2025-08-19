@@ -1,0 +1,58 @@
+# --- replicas ---
+replicaCount: 1
+
+# --- image configuration ---
+image:
+  repository: hello         # local image name (Docker Desktop shares the engine)
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent  # use local image if present
+  pullSecretName: ""        # set to 'regcred' if pulling from a private registry
+
+# --- service configuration ---
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+  annotations: {}
+
+# --- environment for the app ---
+env:
+  MESSAGE: "Hello from Helm on Docker Desktop!"
+
+# --- resource requests/limits (tweak as you like) ---
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi
+
+# --- security contexts (good defaults) ---
+podSecurityContext:
+  fsGroup: 2000
+  seccompProfile:
+    type: RuntimeDefault
+
+containerSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+# --- rollout strategy ---
+strategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxUnavailable: 0
+    maxSurge: 1
+
+# --- node scheduling knobs (optional) ---
+nodeSelector: {}
+tolerations: []
+affinity: {}
+priorityClassName: ""
+podAnnotations: {}
+podLabels: {}

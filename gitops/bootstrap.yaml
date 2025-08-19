@@ -1,0 +1,24 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: app-repo
+  namespace: flux-system
+spec:
+  interval: 1m
+  # 👉 point to the repo that contains *this* charts/ and gitops/ content
+  url: https://gitlab.com/<group>/<repo>.git
+  ref: { branch: main }
+  # if private, we'll add: secretRef: { name: gitlab-https-creds }  (see below)
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: apps
+  namespace: flux-system
+spec:
+  interval: 1m
+  path: ./gitops/flux
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: app-repo
